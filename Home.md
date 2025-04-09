@@ -1,7 +1,7 @@
-# 프로젝트 이름 Cloud Wiki(임시)
+# WingTerView(임시) Cloud Wiki
 
-### [서비스 바로가기](여기에_서비스_URL_삽입)  
-[Cloud Repository](레포지토리_URL_삽입)
+### [서비스 바로가기](https://github.com/100-hours-a-week/10-team-matching-quiz-wiki/)  
+[Cloud Repository](https://github.com/100-hours-a-week/10-team-matching-quiz-cloud/)
 
 <br />
 
