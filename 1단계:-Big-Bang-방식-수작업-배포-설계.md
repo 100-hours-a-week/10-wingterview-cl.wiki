@@ -81,19 +81,19 @@
     </tr>
 </table>
 
-<h2>📦 배포 구조 비교</h2>
+<h2>4. 배포 구조 비교</h2>
 
-<h3>✅ Cloud-native 방식: S3 + CloudFront + WAF + 분리된 BE/DB</h3>
+<h3>✅ Cloud-native 방식: S3 + CloudFront + 분리된 BE/DB</h3>
 
 <ul>
   <li><strong>정적 파일:</strong> S3 + CloudFront로 글로벌 전송 속도 향상</li>
-  <li><strong>보안:</strong> WAF + ALB로 계층 보안 강화</li>
+  <li><strong>보안:</strong> ALB로 계층 보안 강화</li>
   <li><strong>무중단 배포:</strong> Blue/Green 배포로 다운타임 최소화</li>
   <li><strong>확장성:</strong> FE/BE/DB 각각 독립적으로 스케일 가능</li>
   <li><strong>관리 효율:</strong> FE는 빌드 후 S3에 업로드만으로 배포 완료</li>
 </ul>
 
-<h4>💰 월간 예상 비용 (서울 리전, 소규모 기준)</h4>
+<h4>💰월간 예상 비용 (서울 리전, 소규모 기준)</h4>
 <table>
   <thead>
     <tr>
@@ -292,8 +292,6 @@
   </tbody>
 </table>
 
-<h2 id="4">4. 배포 절차 체크리스트 ✅</h2>
-
 <h2 id="5">5. 수작업 배포의 한계 및 리스크</h2>
 
 <ul>
@@ -324,6 +322,11 @@
       <td>3단계</td>
       <td>Blue/Green 배포</td>
       <td>EC2 Auto Scaling, ALB, Route53</td>
+    </tr>
+    <tr>
+      <td>보안 강화</td>
+      <td>WAF 추가</td>
+      <td>WAF</td>
     </tr>
 
   </tbody>
