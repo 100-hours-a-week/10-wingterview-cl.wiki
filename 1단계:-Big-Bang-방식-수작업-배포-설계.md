@@ -114,11 +114,6 @@
       <td>$4~5</td>
     </tr>
     <tr>
-      <td>WAF</td>
-      <td>ACL 1개 + Rule 10개 기준</td>
-      <td>$5 + 사용량 기반</td>
-    </tr>
-    <tr>
       <td>EC2 (BE)</td>
       <td>t3.small</td>
       <td>$17~20</td>
@@ -131,43 +126,12 @@
     <tr>
       <td><strong>총합</strong></td>
       <td></td>
-      <td><strong>$40~50</strong></td>
+      <td><strong>$35~45</strong></td>
     </tr>
   </tbody>
 </table>
 
 ---
-
-<h3>❎ 통합 EC2 방식: 하나의 서버에 FE/BE/DB 모두 배포</h3>
-
-<ul>
-  <li><strong>장점:</strong> 구조 단순, 비용 저렴, 빠른 테스트 환경 구성 가능</li>
-  <li><strong>단점:</strong> 보안/가용성/확장성 취약, 무중단 배포 어려움</li>
-</ul>
-
-<h4>💰 월간 예상 비용</h4>
-
-<table>
-  <thead>
-    <tr>
-      <th>항목</th>
-      <th>내용</th>
-      <th>예상 비용</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>EC2</td>
-      <td>t3.medium + 30GB EBS</td>
-      <td>$30~35</td>
-    </tr>
-    <tr>
-      <td><strong>총합</strong></td>
-      <td></td>
-      <td><strong>$30~35</strong></td>
-    </tr>
-  </tbody>
-</table>
 
 <h2>🆚 RDS vs EC2 + MySQL</h2>
 
@@ -225,14 +189,14 @@
   <li><strong>운영 환경, 고가용성, 자동화 필요 → RDS</strong></li>
 </ul>
 
----
-
 <h2>🏁 결론</h2>
 
 <ul>
   <li><strong>PoC / 테스트 / 단기 프로젝트</strong>라면 통합 EC2도 충분</li>
-  <li><strong>운영 환경, 보안, 확장성, 무중단 배포</strong>이 중요한 경우 Cloud-native 구조(S3 + CloudFront + WAF + RDS 등)가 압도적으로 유리</li>
+  <li><strong>운영 환경, 보안, 확장성, 무중단 배포</strong>이 중요한 경우 Cloud-native 구조(S3 + CloudFront + RDS 등)가 압도적으로 유리</li>
 </ul>
+
+---
 
 
 <h2 id="3">3. 수작업 배포 프로세스 설계</h2>
