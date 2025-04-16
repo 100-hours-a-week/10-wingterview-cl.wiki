@@ -28,7 +28,7 @@
   </li>
 </ul>
 
-<h2>🛠️ 사용 기술 스택</h2>
+<h2>2.1. 사용 기술 스택</h2>
 
 <table>
   <thead>
@@ -93,6 +93,7 @@
       <td>GitHub</td>
       <td>소스 버전 관리 / Webhook</td>
       <td>Jenkins와 연동한 자동화, 협업
+</table>
 
 <h2>📦 배포 구조 비교</h2>
 
@@ -181,6 +182,62 @@
     </tr>
   </tbody>
 </table>
+
+<h2>🆚 RDS vs EC2 + MySQL</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>항목</th>
+      <th>EC2 + MySQL</th>
+      <th>RDS (MySQL)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>설정 및 운영</td>
+      <td>직접 설치 및 구성 필요</td>
+      <td>콘솔/CLI에서 빠르게 설정</td>
+    </tr>
+    <tr>
+      <td>백업/복구</td>
+      <td>수동 스크립트 필요</td>
+      <td>자동 백업 및 포인트 복구</td>
+    </tr>
+    <tr>
+      <td>장애 대응</td>
+      <td>직접 이중화 구성</td>
+      <td>Multi-AZ 지원, 자동 장애 조치</td>
+    </tr>
+    <tr>
+      <td>확장성</td>
+      <td>수동 스케일링</td>
+      <td>버튼 클릭 또는 API로 확장 가능</td>
+    </tr>
+    <tr>
+      <td>보안</td>
+      <td>보안 그룹/암호화 수동 구성</td>
+      <td>IAM, KMS 기반 암호화 제공</td>
+    </tr>
+    <tr>
+      <td>모니터링</td>
+      <td>별도 툴 설치 필요</td>
+      <td>CloudWatch, Insights 기본 제공</td>
+    </tr>
+    <tr>
+      <td>비용</td>
+      <td>약 $30~45</td>
+      <td>약 $50~70</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>🔚 선택 결론</h3>
+
+<ul>
+  <li><strong>테스트, 커스터마이징 필요 → EC2</strong></li>
+  <li><strong>운영 환경, 고가용성, 자동화 필요 → RDS</strong></li>
+</ul>
 
 ---
 
