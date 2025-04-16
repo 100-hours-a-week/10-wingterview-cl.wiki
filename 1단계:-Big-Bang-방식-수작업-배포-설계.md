@@ -332,17 +332,13 @@
     <tr>
       <td>2단계</td>
       <td>Jenkins 기반 CI/CD</td>
-      <td>Jenkins, GitHub Webhook, EC2 Agent</td>
+      <td>Jenkins, GitHub, EC2 Agent</td>
     </tr>
     <tr>
       <td>3단계</td>
       <td>Blue/Green 배포</td>
       <td>EC2 Auto Scaling, ALB, Route53</td>
     </tr>
-    <tr>
-      <td>추가</td>
-      <td>GCP AI 서버 자동화</td>
-      <td>GitHub Actions 또는 Cloud Build</td>
-    </tr>
+
   </tbody>
 </table>
