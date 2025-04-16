@@ -28,7 +28,7 @@
   </li>
 </ul>
 
-<h2>2.1. 사용 기술 스택</h2>
+<h2>3. 사용 기술 스택</h2>
 
 <table>
   <thead>
@@ -70,11 +70,6 @@
       <td>빌드 결과 업로드로 서버리스 배포 가능</td>
     </tr>
     <tr>
-      <td>WAF</td>
-      <td>웹 애플리케이션 방화벽</td>
-      <td>SQL Injection, XSS 등 공격 차단</td>
-    </tr>
-    <tr>
       <td>Bastion Host</td>
       <td>보안 게이트웨이</td>
       <td>프라이빗 인스턴스 SSH 접근 보안 강화</td>
@@ -84,15 +79,6 @@
       <td>모니터링 / 로그 수집</td>
       <td>애플리케이션 상태, 리소스 지표 추적</td>
     </tr>
-    <tr>
-      <td>IGW</td>
-      <td>퍼블릭 서브넷 인터넷 게이트웨이</td>
-      <td>인터넷 통신이 필요한 인스턴스 연결용</td>
-    </tr>
-    <tr>
-      <td>GitHub</td>
-      <td>소스 버전 관리 / Webhook</td>
-      <td>Jenkins와 연동한 자동화, 협업
 </table>
 
 <h2>📦 배포 구조 비교</h2>
