@@ -28,6 +28,176 @@
   </li>
 </ul>
 
+<h2>🛠️ 사용 기술 스택</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>기술</th>
+      <th>역할</th>
+      <th>선택 이유</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>EC2</td>
+      <td>Spring Boot 서버 / Jenkins 실행</td>
+      <td>유연한 제어, SSH 접근, 자동화 및 테스트 용이</td>
+    </tr>
+    <tr>
+      <td>RDS (MySQL)</td>
+      <td>운영용 DB</td>
+      <td>자동 백업, 고가용성(Multi-AZ), 보안/모니터링 자동화</td>
+    </tr>
+    <tr>
+      <td>ALB</td>
+      <td>트래픽 분산 / Blue-Green 배포 제어</td>
+      <td>경로 기반 라우팅, 무중단 배포, 고가용성 구성</td>
+    </tr>
+    <tr>
+      <td>Route 53</td>
+      <td>도메인 관리</td>
+      <td>사용자 도메인 연결 및 헬스체크 지원</td>
+    </tr>
+    <tr>
+      <td>CloudFront</td>
+      <td>정적 리소스 CDN</td>
+      <td>전 세계 빠른 응답속도, 캐싱 처리, S3와 연동</td>
+    </tr>
+    <tr>
+      <td>S3</td>
+      <td>FE 정적 파일 저장소</td>
+      <td>빌드 결과 업로드로 서버리스 배포 가능</td>
+    </tr>
+    <tr>
+      <td>WAF</td>
+      <td>웹 애플리케이션 방화벽</td>
+      <td>SQL Injection, XSS 등 공격 차단</td>
+    </tr>
+    <tr>
+      <td>Bastion Host</td>
+      <td>보안 게이트웨이</td>
+      <td>프라이빗 인스턴스 SSH 접근 보안 강화</td>
+    </tr>
+    <tr>
+      <td>CloudWatch</td>
+      <td>모니터링 / 로그 수집</td>
+      <td>애플리케이션 상태, 리소스 지표 추적</td>
+    </tr>
+    <tr>
+      <td>IGW</td>
+      <td>퍼블릭 서브넷 인터넷 게이트웨이</td>
+      <td>인터넷 통신이 필요한 인스턴스 연결용</td>
+    </tr>
+    <tr>
+      <td>Jenkins</td>
+      <td>CI/CD 자동화</td>
+      <td>자동 빌드, 테스트, 배포 파이프라인 구성</td>
+    </tr>
+    <tr>
+      <td>GitHub</td>
+      <td>소스 버전 관리 / Webhook</td>
+      <td>Jenkins와 연동한 자동화, 협업
+
+<h2>📦 배포 구조 비교</h2>
+
+<h3>✅ Cloud-native 방식: S3 + CloudFront + WAF + 분리된 BE/DB</h3>
+
+<ul>
+  <li><strong>정적 파일:</strong> S3 + CloudFront로 글로벌 전송 속도 향상</li>
+  <li><strong>보안:</strong> WAF + ALB로 계층 보안 강화</li>
+  <li><strong>무중단 배포:</strong> Blue/Green 배포로 다운타임 최소화</li>
+  <li><strong>확장성:</strong> FE/BE/DB 각각 독립적으로 스케일 가능</li>
+  <li><strong>관리 효율:</strong> FE는 빌드 후 S3에 업로드만으로 배포 완료</li>
+</ul>
+
+<h4>💰 월간 예상 비용 (서울 리전, 소규모 기준)</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>항목</th>
+      <th>내용</th>
+      <th>예상 비용</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>S3</td>
+      <td>5GB 정적 파일 + 월 5만 요청</td>
+      <td>$0.15</td>
+    </tr>
+    <tr>
+      <td>CloudFront</td>
+      <td>50GB 데이터 전송</td>
+      <td>$4~5</td>
+    </tr>
+    <tr>
+      <td>WAF</td>
+      <td>ACL 1개 + Rule 10개 기준</td>
+      <td>$5 + 사용량 기반</td>
+    </tr>
+    <tr>
+      <td>EC2 (BE)</td>
+      <td>t3.small</td>
+      <td>$17~20</td>
+    </tr>
+    <tr>
+      <td>RDS (MySQL)</td>
+      <td>db.t3.micro + 20GB 저장소</td>
+      <td>$15~20</td>
+    </tr>
+    <tr>
+      <td><strong>총합</strong></td>
+      <td></td>
+      <td><strong>$40~50</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+<h3>❎ 통합 EC2 방식: 하나의 서버에 FE/BE/DB 모두 배포</h3>
+
+<ul>
+  <li><strong>장점:</strong> 구조 단순, 비용 저렴, 빠른 테스트 환경 구성 가능</li>
+  <li><strong>단점:</strong> 보안/가용성/확장성 취약, 무중단 배포 어려움</li>
+</ul>
+
+<h4>💰 월간 예상 비용</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>항목</th>
+      <th>내용</th>
+      <th>예상 비용</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>EC2</td>
+      <td>t3.medium + 30GB EBS</td>
+      <td>$30~35</td>
+    </tr>
+    <tr>
+      <td><strong>총합</strong></td>
+      <td></td>
+      <td><strong>$30~35</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+<h2>🏁 결론</h2>
+
+<ul>
+  <li><strong>PoC / 테스트 / 단기 프로젝트</strong>라면 통합 EC2도 충분</li>
+  <li><strong>운영 환경, 보안, 확장성, 무중단 배포</strong>이 중요한 경우 Cloud-native 구조(S3 + CloudFront + WAF + RDS 등)가 압도적으로 유리</li>
+</ul>
+
+
 <h2 id="3">3. 수작업 배포 프로세스 설계</h2>
 
 <table>
