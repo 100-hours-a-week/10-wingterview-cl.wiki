@@ -4,11 +4,11 @@
 <ol>
   <li><a href="#1">시스템 아키텍처 구성도</a></li>
   <li><a href="#2">배포 개요 및 도입 배경</a></li>
-  <li><a href="#3">\</a></li>
-  <li><a href="#4"></a></li>
-  <li><a href="#5"></a></li>
-  <li><a href="#6"></a></li>
-  <li><a href="#7"></a></li>
+  <li><a href="#3">기술 스택</a></li>
+  <li><a href="#4">배포 구조 비교</a></li>
+  <li><a href="#5">수작업 배포 프로세스 설계</a></li>
+  <li><a href="#6">수작업 배포의 한계 및 리스크</a></li>
+  <li><a href="#7">향후 개선 방향</a></li>
 </ol>
 
 <h2 id="1">1. 시스템 아키텍처 구성도</h2>
@@ -28,7 +28,7 @@
   </li>
 </ul>
 
-<h2>3. 사용 기술 스택</h2>
+<h2>3. 기술 스택</h2>
 
 <table>
   <thead>
@@ -83,7 +83,7 @@
 
 <h2>4. 배포 구조 비교</h2>
 
-<h3>✅ Cloud-native 방식: S3 + CloudFront + 분리된 BE/DB</h3>
+<h3>4.1. Cloud-native 방식: S3 + CloudFront + 분리된 BE/DB</h3>
 
 <ul>
   <li><strong>정적 파일:</strong> S3 + CloudFront로 글로벌 전송 속도 향상</li>
@@ -93,7 +93,7 @@
   <li><strong>관리 효율:</strong> FE는 빌드 후 S3에 업로드만으로 배포 완료</li>
 </ul>
 
-<h4>💰월간 예상 비용 (서울 리전, 소규모 기준)</h4>
+<h4>4.2. 월간 예상 비용 (서울 리전, 소규모 기준)</h4>
 <table>
   <thead>
     <tr>
@@ -133,7 +133,7 @@
 
 ---
 
-<h2>🆚 RDS vs EC2 + MySQL</h2>
+<h4>4.3. 🆚 RDS vs EC2 + MySQL</h4>
 
 <table>
   <thead>
@@ -182,14 +182,14 @@
   </tbody>
 </table>
 
-<h3>🔚 선택 결론</h3>
+<h4>🔚 선택 결론</h4>
 
 <ul>
   <li><strong>테스트, 커스터마이징 필요 → EC2</strong></li>
   <li><strong>운영 환경, 고가용성, 자동화 필요 → RDS</strong></li>
 </ul>
 
-<h2>🏁 결론</h2>
+<h4>🏁 결론</h4>
 
 <ul>
   <li><strong>PoC / 테스트 / 단기 프로젝트</strong>라면 통합 EC2도 충분</li>
@@ -199,7 +199,7 @@
 ---
 
 
-<h2 id="3">3. 수작업 배포 프로세스 설계</h2>
+<h2 id="3">5. 수작업 배포 프로세스 설계</h2>
 
 <table>
   <thead>
@@ -256,7 +256,7 @@
   </tbody>
 </table>
 
-<h2 id="5">5. 수작업 배포의 한계 및 리스크</h2>
+<h2 id="5">6. 수작업 배포의 한계 및 리스크</h2>
 
 <ul>
   <li>🔸 다운타임 발생 가능 (서버 재시작 시)</li>
@@ -266,7 +266,7 @@
   <li>🔸 테스트 자동화 없음 (전부 수동 검증)</li>
 </ul>
 
-<h2 id="6">6. 향후 개선 방향</h2>
+<h2 id="6">7. 향후 개선 방향</h2>
 
 <table>
   <thead>
