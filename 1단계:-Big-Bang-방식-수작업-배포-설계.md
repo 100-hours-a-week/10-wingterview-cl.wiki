@@ -4,11 +4,11 @@
 <ol>
   <li><a href="#1">시스템 아키텍처 구성도</a></li>
   <li><a href="#2">배포 개요 및 도입 배경</a></li>
-  <li><a href="#3">수작업 배포 프로세스 설계</a></li>
-  <li><a href="#4">배포 절차 체크리스트</a></li>
-  <li><a href="#5">수작업 배포의 한계 및 리스크</a></li>
-  <li><a href="#6">향후 개선 방향 (예고)</a></li>
-  <li><a href="#7">부록: 참고 자료</a></li>
+  <li><a href="#3">\</a></li>
+  <li><a href="#4"></a></li>
+  <li><a href="#5"></a></li>
+  <li><a href="#6"></a></li>
+  <li><a href="#7"></a></li>
 </ol>
 
 <h2 id="1">1. 시스템 아키텍처 구성도</h2>
@@ -318,7 +318,7 @@
   <li>🔸 테스트 자동화 없음 (전부 수동 검증)</li>
 </ul>
 
-<h2 id="6">6. 향후 개선 방향 (예고)</h2>
+<h2 id="6">6. 향후 개선 방향</h2>
 
 <table>
   <thead>
@@ -346,12 +346,3 @@
     </tr>
   </tbody>
 </table>
-
-<h2 id="7">7. 부록: 참고 자료</h2>
-<ul>
-  <li><code>aws s3 sync build/ s3://your-bucket-name</code> – S3 정적 파일 배포</li>
-  <li><code>ssh -i "key.pem" ec2-user@your-ec2-ip</code> – EC2 접속</li>
-  <li><code>java -jar app.jar</code> – Spring Boot 실행</li>
-  <li>GCP 외부 API 테스트 – Postman, curl 활용</li>
-  <li>아키텍처 다이어그램 – Draw.io 또는 Mermaid</li>
-</ul>
