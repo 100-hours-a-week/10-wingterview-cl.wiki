@@ -126,7 +126,7 @@
     <tr>
       <td><strong>총합</strong></td>
       <td></td>
-      <td><strong>$35~45</strong></td>
+      <td><strong>$35~45/month</strong></td>
     </tr>
   </tbody>
 </table>
@@ -176,8 +176,8 @@
     </tr>
     <tr>
       <td>비용</td>
-      <td>약 $30~45</td>
-      <td>약 $50~70</td>
+      <td>약 $9.5/month</td>
+      <td>약 $18.5/month</td>
     </tr>
   </tbody>
 </table>
