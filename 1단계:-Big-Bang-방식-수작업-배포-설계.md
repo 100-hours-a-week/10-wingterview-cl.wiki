@@ -90,11 +90,6 @@
       <td>인터넷 통신이 필요한 인스턴스 연결용</td>
     </tr>
     <tr>
-      <td>Jenkins</td>
-      <td>CI/CD 자동화</td>
-      <td>자동 빌드, 테스트, 배포 파이프라인 구성</td>
-    </tr>
-    <tr>
       <td>GitHub</td>
       <td>소스 버전 관리 / Webhook</td>
       <td>Jenkins와 연동한 자동화, 협업
@@ -112,7 +107,6 @@
 </ul>
 
 <h4>💰 월간 예상 비용 (서울 리전, 소규모 기준)</h4>
-
 <table>
   <thead>
     <tr>
