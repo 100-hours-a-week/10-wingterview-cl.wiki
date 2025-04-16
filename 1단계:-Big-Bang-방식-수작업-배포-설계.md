@@ -64,7 +64,6 @@
       <th>단계</th>
       <th>수행 내용</th>
       <th>도구/명령어</th>
-      <th>담당자</th>
       <th>비고</th>
     </tr>
   </thead>
@@ -73,75 +72,48 @@
       <td>1</td>
       <td>React 앱 빌드</td>
       <td><code>npm run build</code></td>
-      <td>FE 개발자</td>
       <td></td>
     </tr>
     <tr>
       <td>2</td>
       <td>정적 파일 업로드</td>
-      <td><code>aws s3 sync</code></td>
-      <td>FE 개발자</td>
+      <td><code>aws s3 sync build/ s3://my-bucket</code></td>
       <td></td>
     </tr>
     <tr>
       <td>3</td>
-      <td>Spring Boot 빌드</td>
+      <td>Spring Boot jar 빌드</td>
       <td><code>./gradlew bootJar</code></td>
-      <td>BE 개발자</td>
       <td></td>
     </tr>
     <tr>
       <td>4</td>
       <td>EC2 접속 및 JAR 업로드</td>
-      <td><code>scp</code>, <code>ssh</code></td>
-      <td>BE 개발자</td>
+      <td><code>ssh</code></td>
       <td></td>
     </tr>
     <tr>
       <td>5</td>
-      <td>서비스 중단 및 재시작</td>
+      <td>서비스(백엔드 서버) 중단 및 재시작</td>
       <td><code>pkill</code>, <code>java -jar</code></td>
-      <td>BE 개발자</td>
-      <td>ALB 사용 중</td>
+      <td>ALB 사용 중, 다운타임 1~2분</td>
     </tr>
     <tr>
       <td>6</td>
       <td>DB 수동 변경</td>
       <td><code>mysql</code> CLI</td>
-      <td>BE 개발자</td>
       <td></td>
     </tr>
     <tr>
       <td>7</td>
       <td>AI 서버 연동 확인</td>
       <td>Postman 등</td>
-      <td>BE 개발자</td>
       <td>GCP 외부 API 호출</td>
     </tr>
   </tbody>
 </table>
 
 <h2 id="4">4. 배포 절차 체크리스트 ✅</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th>항목</th>
-      <th>체크</th>
-      <th>비고</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><td>React 앱 빌드 완료</td><td>☐</td><td>npm run build</td></tr>
-    <tr><td>S3 정적 파일 업로드</td><td>☐</td><td>aws s3 sync build/ s3://my-bucket</td></tr>
-    <tr><td>Spring Boot JAR 빌드</td><td>☐</td><td>./gradlew bootJar</td></tr>
-    <tr><td>EC2 인스턴스에 업로드</td><td>☐</td><td>scp 사용</td></tr>
-    <tr><td>백엔드 서버 재시작</td><td>☐</td><td>다운타임 1~2분</td></tr>
-    <tr><td>DB 스키마 수동 적용</td><td>☐</td><td>데이터 반영 확인</td></tr>
-    <tr><td>ALB 정상 동작 확인</td><td>☐</td><td>브라우저 테스트</td></tr>
-    <tr><td>GCP AI 서버 연동 테스트</td><td>☐</td><td>API 정상 응답 여부 확인</td></tr>
-  </tbody>
-</table>
 
 <h2 id="5">5. 수작업 배포의 한계 및 리스크</h2>
 
