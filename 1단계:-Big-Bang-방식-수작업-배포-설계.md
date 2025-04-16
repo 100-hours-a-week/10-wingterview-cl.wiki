@@ -13,34 +13,6 @@
 
 <h2 id="1">1. 시스템 아키텍처 구성도</h2>
 
-<pre>
-[사용자 브라우저]
-       │
-       ▼
-[Route 53] ── 도메인 관리
-       │
-       ▼
-[CloudFront] ── CDN + 캐싱
-       │
-       ▼
-[S3] ── React 정적 파일 (.html, .js, .css)
-       │
-       └────→ [API 요청]
-                     │
-                     ▼
-      [Application Load Balancer (ALB)]
-                     │
-                     ▼
-       [EC2 인스턴스 (Spring Boot 서버)]
-                     │
-                     ▼
-         [RDS 또는 DynamoDB]
-                     │
-                     ▼
-         [GCP AI 서버] ← (비동기 연동)
-</pre>
-
-<p>🔹 <strong>AI 서버는 GCP에 위치하며, EC2 백엔드가 필요 시 API 호출 방식으로 비동기 요청을 수행합니다.</strong></p>
 
 <h2 id="2">2. 배포 개요 및 도입 배경</h2>
 
