@@ -274,6 +274,11 @@
       <td>EC2 Auto Scaling, ALB, Route53</td>
     </tr>
     <tr>
+      <td>DB 자동 백업 및 모니터링 기능 추가</td>
+      <td>RDS 추가</td>
+      <td>RDS</td>
+    </tr>
+    <tr>
       <td>보안 강화</td>
       <td>WAF 추가</td>
       <td>WAF</td>
