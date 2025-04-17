@@ -174,10 +174,10 @@
     </tr>
     <tr>
       <td>비용</td>
-      <td>약 $9.5/month</td>
-      <td>약 $18.5/month</td>
+      <td><strong>약 $9.5/month</strong></td>
+      <td><strong>약 $18.5/month</strong></td>
     </tr>
-  </tbody>
+  </body>
 </table>
 
 <h4>🔚 선택 결론</h4>
