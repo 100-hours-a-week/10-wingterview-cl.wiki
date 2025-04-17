@@ -28,7 +28,7 @@
   </li>
 </ul>
 
-<h2>3. 기술 스택</h2>
+<h2 id="3">3. 기술 스택</h2>
 
 <table>
   <head>
@@ -81,7 +81,7 @@
     </tr>
 </table>
 
-<h2>4. 배포 구조 비교</h2>
+<h2 id="4">4. 배포 구조 비교</h2>
 
 <h3>4.1. Cloud-native 방식: S3 + CloudFront + 분리된 BE/DB</h3>
 
@@ -130,6 +130,12 @@
     </tr>
   </body>
 </table>
+<h4>🏁 결론</h4>
+
+<ul>
+  <li><strong>PoC / 테스트 / 단기 프로젝트</strong>라면 통합 EC2도 충분</li>
+  <li><strong>운영 환경, 보안, 확장성, 무중단 배포</strong>이 중요한 경우 Cloud-native 구조(S3 + CloudFront + RDS 등)가 압도적으로 유리</li>
+</ul>
 
 <h4>4.3. 🆚 RDS vs EC2 + MySQL</h4>
 
@@ -180,24 +186,15 @@
   </body>
 </table>
 
-<h4>🔚 선택 결론</h4>
+<h4>🔚 결론</h4>
 
 <ul>
-  <li><strong>테스트, 커스터마이징 필요 → EC2</strong></li>
+  <li><strong>테스트, 커스터마이징 필요라면 → EC2도 충분</strong></li>
   <li><strong>운영 환경, 고가용성, 자동화 필요 → RDS</strong></li>
 </ul>
 
-<h4>🏁 결론</h4>
 
-<ul>
-  <li><strong>PoC / 테스트 / 단기 프로젝트</strong>라면 통합 EC2도 충분</li>
-  <li><strong>운영 환경, 보안, 확장성, 무중단 배포</strong>이 중요한 경우 Cloud-native 구조(S3 + CloudFront + RDS 등)가 압도적으로 유리</li>
-</ul>
-
----
-
-
-<h2 id="3">5. 수작업 배포 프로세스 설계</h2>
+<h2 id="5">5. 수작업 배포 프로세스 설계</h2>
 
 <table>
   <head>
@@ -254,7 +251,7 @@
   </body>
 </table>
 
-<h2 id="5">6. 수작업 배포의 한계 및 리스크</h2>
+<h2 id="6">6. 수작업 배포의 한계 및 리스크</h2>
 
 <ul>
   <li>🔸 다운타임 발생 가능 (서버 재시작 시)</li>
@@ -264,7 +261,7 @@
   <li>🔸 테스트 자동화 없음 (전부 수동 검증)</li>
 </ul>
 
-<h2 id="6">7. 향후 개선 방향</h2>
+<h2 id="7">7. 향후 개선 방향</h2>
 
 <table>
   <head>
