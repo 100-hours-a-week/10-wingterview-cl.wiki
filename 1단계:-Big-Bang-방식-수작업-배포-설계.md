@@ -131,8 +131,6 @@
   </tbody>
 </table>
 
----
-
 <h4>4.3. 🆚 RDS vs EC2 + MySQL</h4>
 
 <table>
