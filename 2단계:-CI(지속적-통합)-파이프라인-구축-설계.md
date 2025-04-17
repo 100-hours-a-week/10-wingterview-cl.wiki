@@ -106,4 +106,54 @@
 <h4>📍 주요 설정 요약</h4>
 <ul>
   <li><strong>테스트 성공 기준:</strong> JUnit 전체 통과, 커버리지 80% 이상</li>
-  <li><strong>정적 분석 기준:</strong
+  <li><strong>정적 분석 기준:</strong> Checkstyle 경고 0건, SonarQube 오류 없음</li>
+  <li><strong>산출물 경로:</strong> Jenkins 내부 또는 S3</li>
+  <li><strong>CI 실행 조건:</strong> <code>dev</code>, <code>feature/*</code> 브랜치 푸시, PR 생성 시</li>
+</ul>
+
+<h3>🔷 4. CI 파이프라인 다이어그램 (텍스트 표현)</h3>
+
+<pre><code>
+[개발자 커밋]
+      ↓
+[GitHub Webhook]
+      ↓
+   [Jenkins]
+ ┌──────────────┐
+ │  Checkout    │
+ └────┬─────────┘
+      ↓
+ ┌──────────────┐
+ │    Build     │
+ └────┬─────────┘
+      ↓
+ ┌──────────────┐
+ │ Static Check │
+ └────┬─────────┘
+      ↓
+ ┌──────────────┐
+ │   Test Run   │
+ └────┬─────────┘
+      ↓
+ ┌──────────────┐
+ │   Archive    │
+ └────┬─────────┘
+      ↓
+ ┌──────────────┐
+ │   Notify     │
+ └──────────────┘
+</code></pre>
+
+<h3>🔷 5. CI 도입 전후 기대 효과</h3>
+
+<table>
+  <thead>
+    <tr><th>항목</th><th>도입 전</th><th>도입 후</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>빌드 소요 시간</td><td>수동 빌드 10~15분</td><td>자동화 5분 내외</td></tr>
+    <tr><td>테스트 누락</td><td>수동 수행, 빈도 낮음</td><td>모든 커밋 시 자동 수행</td></tr>
+    <tr><td>코드 품질 점검</td><td>불규칙</td><td>정기적 자동 점검</td></tr>
+    <tr><td>커뮤니케이션</td><td>실패 시 수동 공유</td><td>Slack 실시간 공유</td></tr>
+  </tbody>
+</table>
