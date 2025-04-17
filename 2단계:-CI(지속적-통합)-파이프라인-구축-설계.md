@@ -1,110 +1,109 @@
-<h1>🚀 2단계: CI(지속적 통합) 파이프라인 구축 설계</h1>
+<h2>✅ 2단계: CI(지속적 통합) 파이프라인 구축 설계</h2>
 
-<h2>1. CI 도구 선택 및 도입 배경</h2>
-<p>
-현재 팀 프로젝트는 GitHub 저장소를 사용하고 있으며, AWS EC2 인스턴스를 통해 서버를 운영하고 있습니다. 
-이에 따라 다양한 환경에서 유연하게 커스터마이징할 수 있는 <strong>Jenkins</strong>를 CI 도구로 선택하였습니다.
-</p>
+<h3>🔷 1. CI 도구 선택 및 필요성</h3>
+
 <ul>
-  <li><strong>Jenkins 선택 이유:</strong> 플러그인을 통한 유연한 확장성, 자율적인 서버 설치 및 관리 가능</li>
-  <li><strong>도입 배경:</strong> 기존 Big Bang 방식 수작업 배포에서 코드 변경이 서버 반영까지 오래 걸렸고, 테스트 및 품질 검증 없이 배포되어 문제가 발생할 위험이 높았음</li>
-  <li><strong>CI 도입 목표:</strong> 코드 통합 및 테스트 자동화를 통해 안정적인 개발/배포 사이클 확보</li>
+  <li><strong>선택 도구:</strong> Jenkins</li>
+  <li><strong>선택 이유:</strong>
+    <ul>
+      <li>오픈소스로 자유로운 확장성과 유연한 설정 가능</li>
+      <li>다양한 플러그인을 통해 사용자 맞춤 파이프라인 구성 가능</li>
+      <li>GitHub와의 연동, AWS EC2와의 연동 용이</li>
+      <li>사내 인프라 또는 클라우드 어디에서든 설치 및 운영 가능</li>
+    </ul>
+  </li>
+  <li><strong>도입 필요성:</strong>
+    <ul>
+      <li>동시 작업 시 병합 충돌, 빌드 실패, 테스트 누락 등의 문제 발생 가능</li>
+      <li>커밋 즉시 자동 빌드/테스트 수행 → 빠른 문제 감지</li>
+      <li>정적 분석, 테스트 커버리지 확인 등을 통한 품질 관리 강화</li>
+    </ul>
+  </li>
 </ul>
 
-<h2>2. CI 파이프라인 설계</h2>
-<p>아래는 Jenkins 기반 CI 파이프라인의 주요 단계입니다.</p>
-<ol>
-  <li><strong>코드 커밋 감지:</strong> GitHub 저장소의 <code>develop</code> 브랜치에 코드가 푸시되면 파이프라인 자동 실행</li>
-  <li><strong>Build:</strong> Maven을 통해 Spring Boot 프로젝트 빌드</li>
-  <li><strong>Test:</strong> JUnit 기반 단위 테스트 자동 실행</li>
-  <li><strong>Static Code Analysis:</strong> SonarQube 연동을 통해 정적 분석 수행</li>
-  <li><strong>Artifact 저장:</strong> 빌드 결과물(JAR)을 로컬 저장소 또는 S3에 저장</li>
-  <li><strong>Slack 알림:</strong> 빌드 성공/실패 결과를 Slack 채널로 전송</li>
-</ol>
+<h3>🔷 2. CI 파이프라인 설계</h3>
 
-<h2>3. CI 파이프라인 구성도</h2>
-<p><strong>[CI 구성 흐름]</strong></p>
-<pre>
-개발자 ➝ GitHub (develop 브랜치 푸시)
-        ➝ Jenkins Webhook Trigger
-            ➝ Build (Maven)
-            ➝ Test (JUnit)
-            ➝ Code Analysis (SonarQube)
-            ➝ Artifact 저장
-            ➝ 결과 Slack 전송
-</pre>
+<h4>📌 파이프라인 개요</h4>
 
-<h2>4. Jenkinsfile 주요 구조 및 설정</h2>
-<pre><code>
-pipeline {
+<table>
+  <thead>
+    <tr><th>단계</th><th>설명</th><th>도구</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1. 트리거</td><td>GitHub의 <code>dev</code> 또는 <code>feature/*</code> 브랜치 푸시 시 시작</td><td>GitHub Webhook</td></tr>
+    <tr><td>2. 빌드</td><td>Spring Boot 백엔드 컴파일 및 패키징</td><td>Gradle</td></tr>
+    <tr><td>3. 정적 분석</td><td>코드 스타일 검사 및 품질 분석</td><td>Checkstyle, SonarQube</td></tr>
+    <tr><td>4. 테스트</td><td>단위 테스트 및 커버리지 리포트 생성</td><td>JUnit, Jacoco</td></tr>
+    <tr><td>5. 산출물 저장</td><td>.jar 및 리포트 저장</td><td>Jenkins Workspace, S3</td></tr>
+    <tr><td>6. 알림</td><td>Slack 또는 Email 알림</td><td>Slack Plugin, Email Plugin</td></tr>
+  </tbody>
+</table>
+
+<h4>🧩 브랜치 전략 연계</h4>
+<ul>
+  <li><code>feature/*</code> 브랜치 푸시 시: 정적 분석 + 단위 테스트</li>
+  <li><code>dev</code> 브랜치 푸시 시: 전체 파이프라인 실행</li>
+  <li><code>main</code> PR 생성 시: 전체 재검증 → 통과 후 병합</li>
+</ul>
+
+<h3>🔷 3. 파이프라인 구성 명세 (Jenkinsfile 요약)</h3>
+
+<pre><code>pipeline {
     agent any
 
     environment {
-        SONARQUBE = credentials('sonar-token')
+        GRADLE_HOME = "/opt/gradle"
+        SONAR_HOST = "http://sonarqube:9000"
+    }
+
+    tools {
+        gradle 'Gradle-8'
     }
 
     stages {
         stage('Checkout') {
             steps {
-                git 'https://github.com/team-repo/project.git'
+                git 'https://github.com/your-org/your-repo.git'
             }
         }
-
         stage('Build') {
             steps {
-                sh './mvnw clean package'
+                sh './gradlew clean build'
             }
         }
-
+        stage('Static Analysis') {
+            steps {
+                sh './gradlew checkstyleMain'
+                sh './gradlew sonarqube -Dsonar.host.url=$SONAR_HOST'
+            }
+        }
         stage('Test') {
             steps {
-                sh './mvnw test'
+                sh './gradlew test jacocoTestReport'
             }
         }
-
-        stage('SonarQube Analysis') {
-            steps {
-                withSonarQubeEnv('SonarQubeServer') {
-                    sh './mvnw sonar:sonar'
-                }
-            }
-        }
-
         stage('Archive Artifacts') {
             steps {
-                archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+                archiveArtifacts artifacts: '**/build/libs/*.jar', fingerprint: true
+                publishHTML([reportDir: 'build/reports/tests/test', reportFiles: 'index.html', reportName: 'Test Report'])
             }
         }
     }
 
     post {
         success {
-            slackSend(channel: '#ci-alerts', message: "✅ Build Success!")
+            mail to: 'team@example.com',
+                 subject: "✅ CI Passed: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                 body: "Build passed successfully."
         }
         failure {
-            slackSend(channel: '#ci-alerts', message: "❌ Build Failed!")
+            slackSend(channel: '#ci-alerts', message: "❌ Build Failed: ${env.JOB_NAME} #${env.BUILD_NUMBER}")
         }
     }
 }
 </code></pre>
 
-<h2>5. 브랜치 전략과 트리거 정책</h2>
+<h4>📍 주요 설정 요약</h4>
 <ul>
-  <li><strong>develop 브랜치:</strong> 일반적인 기능 통합 시 자동 빌드 및 테스트</li>
-  <li><strong>main 브랜치:</strong> 배포용 브랜치로, 별도 CD 파이프라인에 연계 예정</li>
-  <li><strong>PR 생성 시:</strong> Jenkins 파이프라인을 통해 Merge 전 검증 자동 수행</li>
-</ul>
-
-<h2>6. 기대 효과</h2>
-<ul>
-  <li>테스트 자동화를 통해 사전 오류 검출률 향상</li>
-  <li>빌드/테스트 자동화로 개발자 생산성 증가</li>
-  <li>Slack 알림을 통한 팀 내 신속한 피드백</li>
-</ul>
-
-<h2>7. 향후 개선 계획</h2>
-<ul>
-  <li><strong>테스트 커버리지 목표 수립:</strong> 70% 이상 달성 계획</li>
-  <li><strong>테스트 병렬화:</strong> 테스트 소요 시간 단축</li>
-  <li><strong>도커 기반 빌드환경 컨테이너화:</strong> 파이프라인 일관성 확보</li>
-</ul>
+  <li><strong>테스트 성공 기준:</strong> JUnit 전체 통과, 커버리지 80% 이상</li>
+  <li><strong>정적 분석 기준:</strong
