@@ -12,21 +12,7 @@
 </ol>
 
 <h2 id="architecture">1. 시스템 아키텍처 구성도</h2>
-<pre>
-[사용자]
-   |
-[Route 53 (도메인)]
-   |
-[VPC]
- └─ [EC2 인스턴스 (All-in-One: FE + BE + DB)]
-       ├─ React 기반 프론트엔드
-       ├─ Spring Boot 백엔드
-       └─ MySQL DB (로컬)
-   |
- └─ [S3 (이미지 저장소)]
-   |
- └─ [GCP AI Instance] ← 백엔드에서 API 요청
-</pre>
+
 
 <h2 id="background">2. 배포 개요 및 도입 배경</h2>
 <ul>
@@ -43,8 +29,8 @@
   <tbody>
     <tr><td>프론트엔드</td><td>React</td></tr>
     <tr><td>백엔드</td><td>Spring Boot</td></tr>
-    <tr><td>데이터베이스</td><td>MySQL (로컬)</td></tr>
-    <tr><td>서버</td><td>AWS EC2 (Amazon Linux 2023)</td></tr>
+    <tr><td>데이터베이스</td><td>MySQL (EC2 설치)</td></tr>
+    <tr><td>서버</td><td>AWS EC2 </td></tr>
     <tr><td>도메인</td><td>Route 53</td></tr>
     <tr><td>스토리지</td><td>Amazon S3</td></tr>
     <tr><td>외부 연동</td><td>GCP AI Instance (API 연동)</td></tr>
@@ -77,19 +63,18 @@
   <thead>
     <tr>
       <th>단계</th>
-      <th>책임자</th>
       <th>작업 내용</th>
       <th>도구/명령어</th>
       <th>다운타임</th>
     </tr>
   </thead>
   <tbody>
-    <tr><td>1</td><td>DevOps 담당자</td><td>EC2 SSH 접속</td><td><code>ssh ec2-user@&lt;IP&gt;</code></td><td>없음</td></tr>
-    <tr><td>2</td><td>DevOps 담당자</td><td>서버 프로세스 중단</td><td><code>pkill -f java</code></td><td>시작</td></tr>
-    <tr><td>3</td><td>DevOps 담당자</td><td>Git pull</td><td><code>git pull origin main</code></td><td>O</td></tr>
-    <tr><td>4</td><td>DevOps 담당자</td><td>백엔드 빌드/실행</td><td><code>./gradlew build && java -jar build/*.jar</code></td><td>O</td></tr>
-    <tr><td>5</td><td>DevOps 담당자</td><td>프론트엔드 배포</td><td><code>npm run build && cp -r build/* /var/www/html/</code></td><td>O</td></tr>
-    <tr><td>6</td><td>DevOps 담당자</td><td>서버 상태 확인</td><td><code>curl localhost:8080/health</code></td><td>종료</td></tr>
+    <tr><td>1</td><td>EC2 SSH 접속</td><td><code>ssh ec2-user@&lt;IP&gt;</code></td><td>없음</td></tr>
+    <tr><td>2</td><td>서버 프로세스 중단</td><td><code>pkill -f java</code></td><td>시작</td></tr>
+    <tr><td>3</td><td>Git pull</td><td><code>git pull origin main</code></td><td>O</td></tr>
+    <tr><td>4</td><td><td>백엔드 빌드/실행</td><td><code>./gradlew build && java -jar build/*.jar</code></td><td>O</td></tr>
+    <tr><td>5</td><td>프론트엔드 배포</td><td><code>npm run build && cp -r build/* /var/www/html/</code></td><td>O</td></tr>
+    <tr><td>6</td><td>서버 상태 확인</td><td><code>curl localhost:8080/health</code></td><td>종료</td></tr>
   </tbody>
 </table>
 
