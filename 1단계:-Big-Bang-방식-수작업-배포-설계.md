@@ -12,7 +12,7 @@
 </ol>
 
 <h2 id="architecture">1. 시스템 아키텍처 구성도</h2>
-<img width="523" alt="Image" src="https://github.com/user-attachments/assets/909005ec-ec72-4184-b08f-7a4861272d3c" />
+<img width="890" alt="Image" src="https://github.com/user-attachments/assets/a38c411d-ad03-46a5-b591-00b86f3c3f59" />
 
 
 <h2 id="background">2. 배포 개요 및 도입 배경</h2>
