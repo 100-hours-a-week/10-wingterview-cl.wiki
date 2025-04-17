@@ -41,13 +41,8 @@
   <body>
     <tr>
       <td>EC2</td>
-      <td>Spring Boot 서버 / Jenkins 실행</td>
+      <td>Spring Boot 서버 / DB(MySQL)</td>
       <td>유연한 제어, SSH 접근, 자동화 및 테스트 용이</td>
-    </tr>
-    <tr>
-      <td>RDS (MySQL)</td>
-      <td>운영용 DB</td>
-      <td>자동 백업, 고가용성(Multi-AZ), 보안/모니터링 자동화</td>
     </tr>
     <tr>
       <td>ALB</td>
@@ -118,15 +113,11 @@
       <td>t3.small</td>
       <td>$17~20</td>
     </tr>
-    <tr>
-      <td>RDS (MySQL)</td>
-      <td>db.t3.micro + 20GB 저장소</td>
-      <td>$15~20</td>
-    </tr>
+
     <tr>
       <td><strong>총합</strong></td>
       <td></td>
-      <td><strong>$35~45/month</strong></td>
+      <td><strong>$20~25/month</strong></td>
     </tr>
   </body>
 </table>
@@ -137,7 +128,7 @@
   <li><strong>운영 환경, 보안, 확장성, 무중단 배포</strong>이 중요한 경우 Cloud-native 구조(S3 + CloudFront + RDS 등)가 압도적으로 유리</li>
 </ul>
 
-<h3>4.2. 🆚 RDS vs EC2 + MySQL</h4>
+<h3>4.2.  RDS 🆚 EC2 + MySQL</h4>
 
 <table>
   <head>
