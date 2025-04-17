@@ -23,10 +23,10 @@
 
 <h2 id="tech-stack">3. 기술 스택</h2>
 <table>
-  <thead>
+  <head>
     <tr><th>구분</th><th>기술</th></tr>
-  </thead>
-  <tbody>
+  </head>
+  <body>
     <tr><td>프론트엔드</td><td>React</td></tr>
     <tr><td>백엔드</td><td>Spring Boot</td></tr>
     <tr><td>데이터베이스</td><td>MySQL (EC2 설치)</td></tr>
@@ -34,48 +34,48 @@
     <tr><td>도메인</td><td>Route 53</td></tr>
     <tr><td>스토리지</td><td>Amazon S3</td></tr>
     <tr><td>외부 연동</td><td>GCP AI Instance (API 연동)</td></tr>
-  </tbody>
+  </body>
 </table>
 
 <h2 id="compare">4. 배포 구조 비교</h2>
 <table>
-  <thead>
+  <head>
     <tr>
       <th>항목</th>
       <th>수작업(Big Bang) 배포</th>
       <th>CI/CD 자동화 배포</th>
     </tr>
-  </thead>
-  <tbody>
+  </head>
+  <body>
     <tr><td>자동화 여부</td><td>없음</td><td>있음</td></tr>
     <tr><td>배포 대상</td><td>전체 서비스 일괄</td><td>선택적/점진적</td></tr>
     <tr><td>인적 개입</td><td>높음</td><td>낮음</td></tr>
     <tr><td>배포 속도</td><td>느림</td><td>빠름</td></tr>
     <tr><td>다운타임 발생 가능성</td><td>높음 (서비스 중단 O)</td><td>낮음 (무중단 가능)</td></tr>
     <tr><td>롤백</td><td>수동</td><td>자동 가능</td></tr>
-  </tbody>
+  </body>
 </table>
 
 <h2 id="process">5. 수작업 배포 프로세스 설계</h2>
 
 <h3>📋 배포 시나리오</h3>
 <table>
-  <thead>
+  <head>
     <tr>
       <th>단계</th>
       <th>작업 내용</th>
       <th>도구/명령어</th>
       <th>다운타임</th>
     </tr>
-  </thead>
-  <tbody>
+  </head>
+  <body>
     <tr><td>1</td><td>EC2 SSH 접속</td><td><code>ssh ec2-user@&lt;IP&gt;</code></td><td>없음</td></tr>
     <tr><td>2</td><td>서버 프로세스 중단</td><td><code>pkill -f java</code></td><td>시작</td></tr>
     <tr><td>3</td><td>Git pull</td><td><code>git pull origin main</code></td><td>O</td></tr>
     <tr><td>4</td><td><td>백엔드 빌드/실행</td><td><code>./gradlew build && java -jar build/*.jar</code></td><td>O</td></tr>
     <tr><td>5</td><td>프론트엔드 배포</td><td><code>npm run build && cp -r build/* /var/www/html/</code></td><td>O</td></tr>
     <tr><td>6</td><td>서버 상태 확인</td><td><code>curl localhost:8080/health</code></td><td>종료</td></tr>
-  </tbody>
+  </body>
 </table>
 
 <ul>
@@ -85,16 +85,16 @@
 
 <h2 id="risks">6. 수작업 배포의 한계 및 리스크</h2>
 <table>
-  <thead>
+  <head>
     <tr><th>항목</th><th>설명</th></tr>
-  </thead>
-  <tbody>
+  </head>
+  <body>
     <tr><td>인적 오류 가능성</td><td>명령어 오타, git 브랜치 실수 등</td></tr>
     <tr><td>배포 시간 증가</td><td>프로세스 중단~기동까지 평균 10분 소요</td></tr>
     <tr><td>사용자 서비스 중단</td><td>실시간 사용자에게 오류 노출 위험</td></tr>
     <tr><td>확장성 한계</td><td>사용자 증가 시 EC2 수동 관리 어려움</td></tr>
     <tr><td>협업 비효율</td><td>특정 인원에게만 배포 작업 집중됨</td></tr>
-  </tbody>
+  </body>
 </table>
 
 <h2 id="improvement">7. 향후 개선 방향</h2>
