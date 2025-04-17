@@ -93,7 +93,7 @@
   <li><strong>관리 효율:</strong> FE는 빌드 후 S3에 업로드만으로 배포 완료</li>
 </ul>
 
-<h4>4.2. 월간 예상 비용 (서울 리전, 소규모 기준)</h4>
+<h4>4.1.1. 월간 예상 비용 (서울 리전, 소규모 기준)</h4>
 <table>
   <head>
     <tr>
@@ -130,14 +130,14 @@
     </tr>
   </body>
 </table>
-<h4>🏁 결론</h4>
+<h4>4.1.2. 🏁 결론</h4>
 
 <ul>
   <li><strong>PoC / 테스트 / 단기 프로젝트</strong>라면 통합 EC2도 충분</li>
   <li><strong>운영 환경, 보안, 확장성, 무중단 배포</strong>이 중요한 경우 Cloud-native 구조(S3 + CloudFront + RDS 등)가 압도적으로 유리</li>
 </ul>
 
-<h4>4.3. 🆚 RDS vs EC2 + MySQL</h4>
+<h3>4.2. 🆚 RDS vs EC2 + MySQL</h4>
 
 <table>
   <head>
@@ -186,7 +186,7 @@
   </body>
 </table>
 
-<h4>🔚 결론</h4>
+<h4>4.2. 🔚 결론</h4>
 
 <ul>
   <li><strong>테스트, 커스터마이징 필요라면 → EC2도 충분</strong></li>
