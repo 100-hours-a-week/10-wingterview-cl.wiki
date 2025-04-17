@@ -31,14 +31,14 @@
 <h2>3. 기술 스택</h2>
 
 <table>
-  <thead>
+  <head>
     <tr>
       <th>기술</th>
       <th>역할</th>
       <th>선택 이유</th>
-    </tr>
-  </thead>
-  <tbody>
+    <tr>
+  </head>
+  <body>
     <tr>
       <td>EC2</td>
       <td>Spring Boot 서버 / Jenkins 실행</td>
@@ -95,14 +95,14 @@
 
 <h4>4.2. 월간 예상 비용 (서울 리전, 소규모 기준)</h4>
 <table>
-  <thead>
+  <head>
     <tr>
       <th>항목</th>
       <th>내용</th>
       <th>예상 비용</th>
     </tr>
-  </thead>
-  <tbody>
+  </head>
+  <body>
     <tr>
       <td>S3</td>
       <td>5GB 정적 파일 + 월 5만 요청</td>
@@ -128,20 +128,20 @@
       <td></td>
       <td><strong>$35~45/month</strong></td>
     </tr>
-  </tbody>
+  </body>
 </table>
 
 <h4>4.3. 🆚 RDS vs EC2 + MySQL</h4>
 
 <table>
-  <thead>
+  <head>
     <tr>
       <th>항목</th>
       <th>EC2 + MySQL</th>
       <th>RDS (MySQL)</th>
     </tr>
-  </thead>
-  <tbody>
+  </head>
+  <body>
     <tr>
       <td>설정 및 운영</td>
       <td>직접 설치 및 구성 필요</td>
@@ -200,15 +200,15 @@
 <h2 id="3">5. 수작업 배포 프로세스 설계</h2>
 
 <table>
-  <thead>
+  <head>
     <tr>
       <th>단계</th>
       <th>수행 내용</th>
       <th>도구/명령어</th>
       <th>비고</th>
     </tr>
-  </thead>
-  <tbody>
+  </head>
+  <body>
     <tr>
       <td>1</td>
       <td>React 앱 빌드</td>
@@ -251,7 +251,7 @@
       <td>Postman 등</td>
       <td>GCP 외부 API 호출</td>
     </tr>
-  </tbody>
+  </body>
 </table>
 
 <h2 id="5">6. 수작업 배포의 한계 및 리스크</h2>
@@ -267,14 +267,14 @@
 <h2 id="6">7. 향후 개선 방향</h2>
 
 <table>
-  <thead>
+  <head>
     <tr>
       <th>단계</th>
       <th>목표</th>
       <th>주요 도입 기술</th>
     </tr>
-  </thead>
-  <tbody>
+  </head>
+  <body>
     <tr>
       <td>2단계</td>
       <td>Jenkins 기반 CI/CD</td>
@@ -291,5 +291,5 @@
       <td>WAF</td>
     </tr>
 
-  </tbody>
+  </body>
 </table>
